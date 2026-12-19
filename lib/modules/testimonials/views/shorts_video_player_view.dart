@@ -32,7 +32,7 @@ class _ShortsVideoPlayerViewState extends State<ShortsVideoPlayerView> {
         mute: false,
         loop: true,
         isLive: false,
-        forceHD: true,
+        forceHD: false,
       ),
     );
   }
