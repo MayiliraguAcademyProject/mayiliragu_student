@@ -7,6 +7,7 @@ import 'package:better_player_enhanced/better_player.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/services/screen_security_service.dart';
 import '../../../core/services/secure_storage_service.dart';
 import '../../../core/services/video_download_service.dart';
 import '../../../core/utils/error_handler.dart';
@@ -58,6 +59,7 @@ class LessonController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    ScreenSecurityService.enable();
     final String? lessonId = _extractLessonId();
     if (lessonId != null) {
       fetchLessonDetail(lessonId);
@@ -293,7 +295,7 @@ class LessonController extends GetxController {
           disableDragSeek: false,
           loop: false,
           isLive: false,
-          forceHD: true,
+          forceHD: false,
           enableCaption: false,
           startAt: startSeconds,
           showLiveFullscreenButton: false,
@@ -821,6 +823,7 @@ class LessonController extends GetxController {
 
   @override
   void onClose() {
+    ScreenSecurityService.disable();
     _syncProgressOnClose();
     _youtubeSeekTimer?.cancel();
     _youtubeSeekTimer = null;
